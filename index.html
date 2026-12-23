@@ -144,6 +144,14 @@ footer{padding-top:55px;padding-bottom:55px}
   .close{position:sticky;float:right;top:10px;margin:10px 10px -48px 0;z-index:5}
 }
 
+.admin-panel{background:#f5f6f2;align-items:flex-start;overflow-y:auto;padding:0}
+.admin-card{position:relative;max-height:none;overflow:visible;min-height:100%;box-shadow:none;border-radius:0}
+.admin-card input,.admin-card select,.admin-card textarea{font-size:16px;min-width:0}
+.admin-card details{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
+.admin-card summary{font-weight:700;font-size:14px;cursor:pointer}
+.admin-card details input{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;margin-top:8px}
+body.admin-open>.announcement,body.admin-open>.nav,body.admin-open>main,body.admin-open>footer{display:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -164,33 +172,36 @@ footer{padding-top:55px;padding-bottom:55px}
 <div class="trust"><span>✿ Thoughtfully handmade</span><span>♡ Made to order</span><span>✧ Personalised for you</span></div>
 <section class="section" id="products">
   <div class="section-head"><div class="eyebrow">The gift edit</div><h2>Made to be remembered</h2><p>Find something special for every person and every occasion.</p></div>
-  <div class="filters" id="filters">
-    <button class="filter active" data-filter="All">All gifts</button><button class="filter" data-filter="Bouquets">Bouquets</button><button class="filter" data-filter="Frames">Custom frames</button><button class="filter" data-filter="Keepsakes">Keepsakes</button>
-  </div>
+  <div class="filters" id="filters"></div>
   <div class="products" id="productGrid"></div>
 </section>
 <section class="story" id="story">
-  <img src="https://images.unsplash.com/photo-1455390582262-044c9842d6e8?auto=format&fit=crop&w=1000&q=85" alt="Handmade gift preparation">
+  <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85" alt="Handmade gift preparation">
   <div><div class="eyebrow">A little about us</div><h2>Made by hand,<br>given from the heart.</h2><p>At Anbinpetti, we believe the best gifts are the ones that feel personal. Each creation is thoughtfully put together, with care in every little detail. Whether it's a birthday, anniversary, thank-you or just because — we're here to help you celebrate it.</p><a class="text-link" href="#products">Find your gift →</a></div>
 </section>
-<section class="custom"><div class="eyebrow" style="color:#d9c7b5">Your idea, our hands</div><h2>Have something special in mind?</h2><p>Tell us the occasion, colours, name or little details you want included. We'll work with you to create a gift that feels truly yours.</p><div class="order-buttons" style="max-width:430px;margin:0 auto"><a class="btn" href="https://wa.me/919074166816" target="_blank" rel="noopener">Custom order on WhatsApp ↗</a><a class="btn secondary" href="https://ig.me/m/anbinpetti.co" target="_blank" rel="noopener">Custom order on Instagram ↗</a></div></section>
+<section class="custom"><div class="eyebrow" style="color:#d9c7b5">Your idea, our hands</div><h2>Have something special in mind?</h2><p>Tell us the occasion, colours, name or little details you want included. We'll work with you to create a gift that feels truly yours.</p><div class="order-buttons" style="max-width:430px;margin:0 auto"><a class="btn" href="https://wa.me/919074166816?text=Hello%20Anbinpetti%21%20I%27d%20like%20to%20place%20a%20custom%20order.%0A%0AOccasion%3A%0AGift%20type%20%28bouquet%20/%20frame%20/%20keepsake%29%3A%0AColours%3A%0AName%20or%20message%20to%20include%3A%0ADate%20needed%3A%0ABudget%3A%0ADelivery%20location%3A%0A%0APlease%20share%20the%20options%20and%20price.%20Thank%20you%21" target="_blank" rel="noopener">Custom order on WhatsApp ↗</a><a class="btn secondary" id="customInstagram" href="https://ig.me/m/anbinpetti.co" target="_blank" rel="noopener">Custom order on Instagram ↗</a></div></section>
 </main>
 <footer><a class="logo" href="#">anbin<span>petti</span>.co</a><p>Handmade with love. Shared with meaning. © <span id="year"></span> Anbinpetti.co</p><a class="social" href="https://www.instagram.com/anbinpetti.co/" target="_blank" rel="noopener">@anbinpetti.co on Instagram ↗</a></footer>
 <div class="admin-panel" id="adminPanel"><div class="admin-card">
 <button class="close" id="closeAdmin" aria-label="Close">×</button>
 <div class="eyebrow">Store tools</div><h2>Manage your products</h2>
-<p>Add products or update the catalogue from this browser. Changes are saved on this device only. To publish them, tap Download index.html and upload that file to GitHub.</p>
+<p>Add products or update the catalogue from this browser. Changes are saved on this device only. To publish them, use Send to Drive below.</p>
 <div class="admin-grid">
 <input id="adminName" placeholder="Product name">
-<select id="adminCategory"><option>Bouquets</option><option>Frames</option><option>Keepsakes</option></select>
+<select id="adminCategory"></select>
 <input id="adminPrice" placeholder="Price, e.g. ₹899">
 <input id="adminCode" placeholder="Product code (auto if blank)">
+<select id="adminStatus" aria-label="Availability"><option>Available</option><option>Unavailable</option><option>Sold out</option></select>
 <input id="adminTag" placeholder="Tag, e.g. New">
 <input id="adminImages" placeholder="Image URLs, separated by commas" style="grid-column:1/-1">
 <textarea id="adminDescription" placeholder="Product description"></textarea>
 </div>
 <div class="admin-actions"><button class="btn" id="saveProduct">Add product</button><button class="btn secondary" id="resetAdmin">Clear form</button><button class="btn" id="downloadSite">Download index.html</button></div>
 <div class="admin-list" id="adminList"></div>
+<details><summary>Categories</summary><div id="categoryList"></div><input id="newCategory" placeholder="New category name"><div class="admin-actions"><button class="btn secondary" id="addCategory">Add category</button></div></details>
+<details><summary>Website pictures</summary><p>Paste direct image links starting with https://</p><input id="heroUrl" type="url" placeholder="Top picture link"><input id="storyUrl" type="url" placeholder="Our story picture link"><div class="admin-actions"><button class="btn secondary" id="savePictures">Save pictures</button></div></details>
+<details open><summary>Send to Drive</summary><p>Sends the updated site to the owner, who uploads it to GitHub.</p><input id="sendCode" type="password" placeholder="Secret sending code" autocomplete="off"><div class="admin-actions"><button class="btn" id="sendDrive">Send to Drive</button></div><p id="sendStatus" role="status"></p></details>
+<details><summary>Drive setup (owner)</summary><input id="driveUrl" type="url" placeholder="Apps Script web app link"><div class="admin-actions"><button class="btn secondary" id="saveDrive">Save link</button></div></details>
 </div></div>
 <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
  <div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><div class="gallery"><img class="main-photo" id="mainPhoto" src="" alt="Product photo"><div class="thumbs" id="thumbs"></div></div><div class="details"><div class="eyebrow" id="detailCategory"></div><h2 id="detailName"></h2><div class="eyebrow" id="detailCode" style="margin:8px 0">Product code: —</div><div class="price" id="detailPrice"></div><p id="detailDescription"></p><ul><li>Handmade with care</li><li>Customisation available on request</li><li>Final price and delivery confirmed in DM</li></ul>
@@ -209,6 +220,7 @@ footer{padding-top:55px;padding-bottom:55px}
 const PAGE_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 /* CATALOGUE-START */
 const CATALOGUE_VERSION = "0";
+const defaultSettings = {categories:["Bouquets","Frames","Keepsakes"],heroImage:"",storyImage:"",driveUrl:""};
 const defaultProducts = [
  {id:1,name:"The Bloom Box",category:"Bouquets",price:"₹899",tag:"Bestseller",description:"A cheerful floral arrangement styled in a keepsake box. A lovely surprise for birthdays, celebrations and just-because moments.",images:["https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1000&q=85"]},
  {id:2,name:"Forever Flowers",category:"Bouquets",price:"₹1,199",tag:"Made to order",description:"A carefully arranged bouquet for the moments you want to hold on to. Ask us about colour themes and custom wrapping.",images:["https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85"]},
@@ -220,19 +232,18 @@ const defaultProducts = [
 /* CATALOGUE-END */
 const INSTAGRAM_USERNAME = "anbinpetti.co";
 const WHATSAPP_NUMBER = "919074166816";
-// Browser edits are used only while they belong to this version of the file.
-let products = (()=>{try{
- const saved=JSON.parse(localStorage.getItem('anbinpetti_products'));
- if(Array.isArray(saved))return CATALOGUE_VERSION==="0"?saved:defaultProducts;
- return saved&&saved.version===CATALOGUE_VERSION?saved.products:defaultProducts;
-}catch(e){return defaultProducts}})();
+// Saved browser edits are used unless the file has a newer catalogue.
+const saved=(()=>{try{const d=JSON.parse(localStorage.getItem('anbinpetti_products'));const o=Array.isArray(d)?{version:"0",products:d}:d;return o&&(CATALOGUE_VERSION==="0"||Number(o.version)>=Number(CATALOGUE_VERSION))?o:null}catch(e){return null}})();
+let products=saved?saved.products:defaultProducts;
+let settings={...defaultSettings,...(saved&&saved.settings)};
+let version=saved?saved.version:CATALOGUE_VERSION;
 products=products.map((p,i)=>({...p,code:p.code||`ANB-${String(i+1).padStart(3,'0')}`}));
 const grid=document.getElementById('productGrid'), modal=document.getElementById('productModal');
 let activeProduct=null;
-function saveProducts(){try{localStorage.setItem('anbinpetti_products',JSON.stringify({version:CATALOGUE_VERSION,products}))}catch(e){alert('Could not save in this browser.')}} 
+function saveProducts(){try{localStorage.setItem('anbinpetti_products',JSON.stringify({version,products,settings}))}catch(e){alert('Could not save in this browser.')}} 
 function renderProducts(filter='All'){
  const shown=filter==='All'?products:products.filter(p=>p.category===filter);
- grid.innerHTML=shown.map(p=>`<article class="product" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}"><div class="product-photo"><img src="${p.images[0]}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag||'Handmade'}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.category} · Code: ${p.code||"—"}</p><span class="price">${p.price}</span><span class="view">View details ↗</span></div></article>`).join('');
+ grid.innerHTML=shown.map(p=>`<article class="product" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}"><div class="product-photo"><img src="${p.images[0]}" alt="${p.name}" loading="lazy"><span class="tag">${p.status&&p.status!=='Available'?p.status:p.tag||'Handmade'}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.category} · Code: ${p.code||"—"}</p><span class="price">${p.price}</span><span class="view">View details ↗</span></div></article>`).join('');
  document.querySelectorAll('.product').forEach(card=>{card.addEventListener('click',()=>openProduct(Number(card.dataset.id)));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(Number(card.dataset.id));}})});
 }
 function openProduct(id){
@@ -247,6 +258,9 @@ function openProduct(id){
  document.getElementById('thumbs').innerHTML=activeProduct.images.map((src,i)=>`<img src="${src}" alt="${activeProduct.name} photo ${i+1}" class="${i===0?'selected':''}" data-index="${i}">`).join('');
  document.querySelectorAll('#thumbs img').forEach(t=>t.addEventListener('click',()=>{document.getElementById('mainPhoto').src=activeProduct.images[Number(t.dataset.index)];document.querySelectorAll('#thumbs img').forEach(x=>x.classList.remove('selected'));t.classList.add('selected')}));
  document.getElementById('orderQty').value=1;document.getElementById('orderStyle').value='As shown';document.getElementById('orderNote').value='';
+ const off=!!activeProduct.status&&activeProduct.status!=='Available';
+ if(off)document.getElementById('detailPrice').textContent+=' · '+activeProduct.status;
+ ['buyButton','whatsappButton'].forEach(id=>document.getElementById(id).disabled=off);
  modal.classList.add('open');document.body.style.overflow='hidden';
 }
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';modal.scrollTop=0}
@@ -271,20 +285,20 @@ document.getElementById('whatsappButton').addEventListener('click',async()=>{
  const message=buildOrderMessage();await copyOrderMessage(message);
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,'_blank','noopener');
 });
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts(btn.dataset.filter)}));
+document.getElementById('filters').addEventListener('click',e=>{const btn=e.target.closest('.filter');if(!btn)return;document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts(btn.dataset.filter)});
 document.getElementById('year').textContent=new Date().getFullYear();
 
 /* Simple local product manager */
 const adminPanel=document.getElementById('adminPanel');
 let editingProductId=null;
-function clearAdminForm(){editingProductId=null;['adminName','adminPrice','adminCode','adminTag','adminImages','adminDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('adminCategory').value='Bouquets';document.getElementById('saveProduct').textContent='Add product';document.querySelector('.admin-card h2').textContent='Manage your products'}
+function clearAdminForm(){editingProductId=null;['adminName','adminPrice','adminCode','adminTag','adminImages','adminDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('adminCategory').selectedIndex=0;document.getElementById('adminStatus').selectedIndex=0;document.getElementById('saveProduct').textContent='Add product';document.querySelector('.admin-card h2').textContent='Manage your products'}
 function renderAdminList(){
- document.getElementById('adminList').innerHTML='<strong style="font-size:12px">Current products</strong>'+products.map(p=>`<div class="admin-row"><span>${p.name} · ${p.code||"—"} · ${p.price}</span><span style="display:flex;gap:6px"><button data-edit="${p.id}" style="background:#e9eee6;color:#52684f">Edit</button><button data-delete="${p.id}">Delete</button></span></div>`).join('');
- document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>x.id===Number(b.dataset.edit));if(!p)return;editingProductId=p.id;document.getElementById('adminName').value=p.name;document.getElementById('adminCategory').value=p.category;document.getElementById('adminPrice').value=p.price;document.getElementById('adminCode').value=p.code||'';document.getElementById('adminTag').value=p.tag||'';document.getElementById('adminImages').value=p.images.join(', ');document.getElementById('adminDescription').value=p.description;document.getElementById('saveProduct').textContent='Save changes';document.querySelector('.admin-card h2').textContent='Edit product';}));
+ document.getElementById('adminList').innerHTML='<strong style="font-size:12px">Current products</strong>'+products.map(p=>`<div class="admin-row"><span>${p.name} · ${p.code||"—"} · ${p.price} · ${p.status||"Available"}</span><span style="display:flex;gap:6px"><button data-edit="${p.id}" style="background:#e9eee6;color:#52684f">Edit</button><button data-delete="${p.id}">Delete</button></span></div>`).join('');
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>x.id===Number(b.dataset.edit));if(!p)return;editingProductId=p.id;document.getElementById('adminName').value=p.name;document.getElementById('adminCategory').value=p.category;document.getElementById('adminPrice').value=p.price;document.getElementById('adminCode').value=p.code||'';document.getElementById('adminTag').value=p.tag||'';document.getElementById('adminStatus').value=p.status||'Available';document.getElementById('adminImages').value=p.images.join(', ');document.getElementById('adminDescription').value=p.description;document.getElementById('saveProduct').textContent='Save changes';document.querySelector('.admin-card h2').textContent='Edit product';}));
  document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Delete this product?')){products=products.filter(p=>p.id!==Number(b.dataset.delete));saveProducts();renderProducts(document.querySelector('.filter.active')?.dataset.filter||'All');renderAdminList()}}));
 }
 /* Private store access: tap the brand logo five times, then enter your passcode. */
-const ADMIN_PASSCODE = "change-me-1234"; // Change this before sharing the website.
+const ADMIN_PASSCODE = "Kunjikundi@21"; // Change this before sharing the website.
 let logoTapCount=0,logoTapTimer;
 document.querySelectorAll('.logo').forEach(logo=>logo.addEventListener('click',e=>{
  e.preventDefault();logoTapCount++;clearTimeout(logoTapTimer);logoTapTimer=setTimeout(()=>logoTapCount=0,1800);
@@ -299,21 +313,70 @@ document.getElementById('saveProduct').addEventListener('click',()=>{
  const wasEditing=!!editingProductId;const enteredCode=document.getElementById('adminCode').value.trim();
  const nextCodeNumber=products.reduce((m,p)=>{const n=Number((p.code||'').match(/ANB-(\d+)/)?.[1]||0);return Math.max(m,n)},0)+1;
  const existing=products.find(p=>p.id===editingProductId);
- const item={id:editingProductId||Date.now(),code:enteredCode||(existing?.code)||`ANB-${String(nextCodeNumber).padStart(3,'0')}`,name,category:document.getElementById('adminCategory').value,price,tag:document.getElementById('adminTag').value.trim()||'Handmade',description:document.getElementById('adminDescription').value.trim()||'A handmade gift created with care.',images};
+ const item={id:editingProductId||Date.now(),code:enteredCode||(existing?.code)||`ANB-${String(nextCodeNumber).padStart(3,'0')}`,name,category:document.getElementById('adminCategory').value,price,status:document.getElementById('adminStatus').value,tag:document.getElementById('adminTag').value.trim()||'Handmade',description:document.getElementById('adminDescription').value.trim()||'A handmade gift created with care.',images};
  if(editingProductId){products=products.map(p=>p.id===editingProductId?item:p)}else{products.push(item)}
  saveProducts();renderProducts(document.querySelector('.filter.active')?.dataset.filter||'All');renderAdminList();clearAdminForm();alert(wasEditing?'Product updated.':'Product added to this browser catalogue.');
 });
-/* Download the site with the current catalogue built in */
+/* Categories and pictures */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const activeFilter=()=>document.querySelector('.filter.active')?.dataset.filter||'All';
+const heroImg=document.querySelector('.hero-image img'),storyImg=document.querySelector('.story img');
+const originalHero=heroImg.getAttribute('src'),originalStory=storyImg.getAttribute('src');
+function applySettings(){
+ heroImg.src=settings.heroImage||originalHero;storyImg.src=settings.storyImage||originalStory;
+ $('heroUrl').value=heroImg.getAttribute('src');$('storyUrl').value=storyImg.getAttribute('src');
+ const active=settings.categories.includes(activeFilter())?activeFilter():'All';
+ $('filters').innerHTML=['All',...settings.categories].map(c=>`<button class="filter${c===active?' active':''}" data-filter="${esc(c)}">${c==='All'?'All gifts':esc(c==='Frames'?'Custom frames':c)}</button>`).join('');
+ const chosen=$('adminCategory').value;
+ $('adminCategory').innerHTML=settings.categories.map(c=>`<option>${esc(c)}</option>`).join('');
+ if(settings.categories.includes(chosen))$('adminCategory').value=chosen;
+ $('categoryList').innerHTML=settings.categories.map((c,i)=>`<div class="admin-row"><input value="${esc(c)}" data-rename="${i}" aria-label="Category name"><button data-remove="${i}">Delete</button></div>`).join('');
+}
+function commit(){saveProducts();applySettings();renderProducts(activeFilter());renderAdminList()}
+const taken=name=>name==='All'||settings.categories.includes(name);
+$('addCategory').addEventListener('click',()=>{const name=$('newCategory').value.trim();if(!name||taken(name))return alert('Enter a new category name.');settings.categories=[...settings.categories,name];$('newCategory').value='';commit()});
+$('categoryList').addEventListener('change',e=>{const i=e.target.dataset.rename;if(i===undefined)return;const old=settings.categories[i],name=e.target.value.trim();if(!name||taken(name)){e.target.value=old;return}settings.categories=settings.categories.map(c=>c===old?name:c);products=products.map(p=>p.category===old?{...p,category:name}:p);commit()});
+$('categoryList').addEventListener('click',e=>{const i=e.target.dataset.remove;if(i===undefined)return;const name=settings.categories[i];if(products.some(p=>p.category===name))return alert('Move or delete the products in this category first.');if(settings.categories.length===1)return alert('Keep at least one category.');settings.categories=settings.categories.filter(c=>c!==name);commit()});
+$('savePictures').addEventListener('click',()=>{const h=$('heroUrl').value.trim(),t=$('storyUrl').value.trim();if([h,t].some(u=>u&&!u.startsWith('https://')))return alert('Links must start with https://');settings={...settings,heroImage:h,storyImage:t};commit();alert('Pictures saved. Publish to make them live.')});
+new MutationObserver(()=>{const open=adminPanel.classList.contains('open');if(open===document.body.classList.contains('admin-open'))return;if(open)adminPanel.dataset.y=scrollY;document.body.classList.toggle('admin-open',open);if(!open)scrollTo({top:Number(adminPanel.dataset.y),behavior:'instant'})}).observe(adminPanel,{attributes:true});
+
+/* Build, download and publish the site */
 const CATALOGUE_BLOCK=/\/\* CATALOGUE-START \*\/[\s\S]*?\/\* CATALOGUE-END \*\//;
-document.getElementById('downloadSite').addEventListener('click',async()=>{
- let source=PAGE_SNAPSHOT;
- try{const res=await fetch(location.href,{cache:'no-store'});const text=await res.text();if(res.ok&&CATALOGUE_BLOCK.test(text))source=text}catch(e){}
- const data=JSON.stringify(products,null,1).replace(/</g,'\\u003c');
- const block=`/* CATALOGUE-START */\nconst CATALOGUE_VERSION = "${Date.now()}";\nconst defaultProducts = ${data};\n/* CATALOGUE-END */`;
- const url=URL.createObjectURL(new Blob([source.replace(CATALOGUE_BLOCK,()=>block)],{type:'text/html'}));
- const link=document.createElement('a');link.href=url;link.download='index.html';document.body.appendChild(link);link.click();link.remove();
+const toJson=v=>JSON.stringify(v,null,1).replace(/</g,'\\u003c');
+function buildSite(source,stamp){
+ const block=`/* CATALOGUE-START */\nconst CATALOGUE_VERSION = "${stamp}";\nconst defaultSettings = ${toJson(settings)};\nconst defaultProducts = ${toJson(products)};\n/* CATALOGUE-END */`;
+ return source.replace(CATALOGUE_BLOCK,()=>block);
+}
+async function pageSource(){
+ try{const r=await fetch(location.href,{cache:'no-store'});const t=await r.text();if(r.ok&&CATALOGUE_BLOCK.test(t))return t}catch(e){}
+ return PAGE_SNAPSHOT;
+}
+$('downloadSite').addEventListener('click',async()=>{
+ const url=URL.createObjectURL(new Blob([buildSite(await pageSource(),Date.now())],{type:'text/html'}));
+ const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),10000);
 });
+try{localStorage.removeItem('gh_token')}catch(e){}
+$('driveUrl').value=settings.driveUrl;
+$('saveDrive').addEventListener('click',()=>{const url=$('driveUrl').value.trim();if(url&&!url.startsWith('https://script.google.com/'))return alert('Paste the link that starts with https://script.google.com/');settings.driveUrl=url;saveProducts();alert('Link saved. Download index.html and upload it to GitHub.')});
+$('sendDrive').addEventListener('click',async()=>{
+ const code=$('sendCode').value.trim(),status=$('sendStatus'),btn=$('sendDrive');
+ if(!settings.driveUrl){status.textContent='The owner has not set up Drive yet.';return}
+ if(!code){status.textContent='Enter the secret sending code.';return}
+ btn.disabled=true;status.textContent='Sending…';
+ try{
+  const res=await fetch(settings.driveUrl,{method:'POST',body:JSON.stringify({code,html:buildSite(await pageSource(),Date.now())})});
+  const reply=await res.json();
+  status.textContent=reply.ok?'Sent. The owner has been emailed.':reply.error;
+ }catch(e){status.textContent='Could not confirm it was sent. Ask the owner to check Drive before trying again.'}
+ btn.disabled=false;
+});
+/* Instagram can't prefill a chat, so copy the custom order message first */
+const CUSTOM_MESSAGE="Hello Anbinpetti! I'd like to place a custom order.\n\nOccasion:\nGift type (bouquet / frame / keepsake):\nColours:\nName or message to include:\nDate needed:\nBudget:\nDelivery location:\n\nPlease share the options and price. Thank you!";
+$('customInstagram').addEventListener('click',()=>{$('toast').textContent='Message copied. Paste it in the Instagram chat.';copyOrderMessage(CUSTOM_MESSAGE)});
+$('buyButton').addEventListener('click',()=>{$('toast').textContent='Product details copied. Paste them in Instagram DM.'},true);
+applySettings();
 renderProducts();
 </script>
 </body>
