@@ -179,7 +179,7 @@ footer{padding-top:55px;padding-bottom:55px}
 <div class="admin-panel" id="adminPanel"><div class="admin-card">
 <button class="close" id="closeAdmin" aria-label="Close">×</button>
 <div class="eyebrow">Store tools</div><h2>Manage your products</h2>
-<p>Add products or update the catalogue from this browser. Changes are saved on this device only. For a live multi-device admin dashboard, the site will need a database/backend.</p>
+<p>Add products or update the catalogue from this browser. Changes are saved on this device only. To publish them, tap Download index.html and upload that file to GitHub.</p>
 <div class="admin-grid">
 <input id="adminName" placeholder="Product name">
 <select id="adminCategory"><option>Bouquets</option><option>Frames</option><option>Keepsakes</option></select>
@@ -189,7 +189,7 @@ footer{padding-top:55px;padding-bottom:55px}
 <input id="adminImages" placeholder="Image URLs, separated by commas" style="grid-column:1/-1">
 <textarea id="adminDescription" placeholder="Product description"></textarea>
 </div>
-<div class="admin-actions"><button class="btn" id="saveProduct">Add product</button><button class="btn secondary" id="resetAdmin">Clear form</button></div>
+<div class="admin-actions"><button class="btn" id="saveProduct">Add product</button><button class="btn secondary" id="resetAdmin">Clear form</button><button class="btn" id="downloadSite">Download index.html</button></div>
 <div class="admin-list" id="adminList"></div>
 </div></div>
 <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
@@ -205,6 +205,10 @@ footer{padding-top:55px;padding-bottom:55px}
 </div>
 <div class="toast" id="toast">Product details copied — paste them in Instagram DM.</div>
 <script>
+// Copy of the page before scripts change it (backup for downloading).
+const PAGE_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+/* CATALOGUE-START */
+const CATALOGUE_VERSION = "0";
 const defaultProducts = [
  {id:1,name:"The Bloom Box",category:"Bouquets",price:"₹899",tag:"Bestseller",description:"A cheerful floral arrangement styled in a keepsake box. A lovely surprise for birthdays, celebrations and just-because moments.",images:["https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1000&q=85"]},
  {id:2,name:"Forever Flowers",category:"Bouquets",price:"₹1,199",tag:"Made to order",description:"A carefully arranged bouquet for the moments you want to hold on to. Ask us about colour themes and custom wrapping.",images:["https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85"]},
@@ -213,13 +217,19 @@ const defaultProducts = [
  {id:5,name:"The Love Notes Box",category:"Keepsakes",price:"₹599",tag:"Thoughtful pick",description:"A sweet little gift box for notes, wishes and meaningful memories. A personal present for someone close to your heart.",images:["https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85"]},
  {id:6,name:"The Little Surprise",category:"Keepsakes",price:"₹749",tag:"Gift favourite",description:"A curated handmade surprise for the people who deserve a little extra joy. Contact us to personalise the colours and message.",images:["https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85"]}
 ];
+/* CATALOGUE-END */
 const INSTAGRAM_USERNAME = "anbinpetti.co";
 const WHATSAPP_NUMBER = "919074166816";
-let products = (()=>{try{return JSON.parse(localStorage.getItem('anbinpetti_products'))||defaultProducts}catch(e){return defaultProducts}})();
+// Browser edits are used only while they belong to this version of the file.
+let products = (()=>{try{
+ const saved=JSON.parse(localStorage.getItem('anbinpetti_products'));
+ if(Array.isArray(saved))return CATALOGUE_VERSION==="0"?saved:defaultProducts;
+ return saved&&saved.version===CATALOGUE_VERSION?saved.products:defaultProducts;
+}catch(e){return defaultProducts}})();
 products=products.map((p,i)=>({...p,code:p.code||`ANB-${String(i+1).padStart(3,'0')}`}));
 const grid=document.getElementById('productGrid'), modal=document.getElementById('productModal');
 let activeProduct=null;
-function saveProducts(){try{localStorage.setItem('anbinpetti_products',JSON.stringify(products))}catch(e){alert('Could not save in this browser.')}} 
+function saveProducts(){try{localStorage.setItem('anbinpetti_products',JSON.stringify({version:CATALOGUE_VERSION,products}))}catch(e){alert('Could not save in this browser.')}} 
 function renderProducts(filter='All'){
  const shown=filter==='All'?products:products.filter(p=>p.category===filter);
  grid.innerHTML=shown.map(p=>`<article class="product" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}"><div class="product-photo"><img src="${p.images[0]}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag||'Handmade'}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.category} · Code: ${p.code||"—"}</p><span class="price">${p.price}</span><span class="view">View details ↗</span></div></article>`).join('');
@@ -292,6 +302,17 @@ document.getElementById('saveProduct').addEventListener('click',()=>{
  const item={id:editingProductId||Date.now(),code:enteredCode||(existing?.code)||`ANB-${String(nextCodeNumber).padStart(3,'0')}`,name,category:document.getElementById('adminCategory').value,price,tag:document.getElementById('adminTag').value.trim()||'Handmade',description:document.getElementById('adminDescription').value.trim()||'A handmade gift created with care.',images};
  if(editingProductId){products=products.map(p=>p.id===editingProductId?item:p)}else{products.push(item)}
  saveProducts();renderProducts(document.querySelector('.filter.active')?.dataset.filter||'All');renderAdminList();clearAdminForm();alert(wasEditing?'Product updated.':'Product added to this browser catalogue.');
+});
+/* Download the site with the current catalogue built in */
+const CATALOGUE_BLOCK=/\/\* CATALOGUE-START \*\/[\s\S]*?\/\* CATALOGUE-END \*\//;
+document.getElementById('downloadSite').addEventListener('click',async()=>{
+ let source=PAGE_SNAPSHOT;
+ try{const res=await fetch(location.href,{cache:'no-store'});const text=await res.text();if(res.ok&&CATALOGUE_BLOCK.test(text))source=text}catch(e){}
+ const data=JSON.stringify(products,null,1).replace(/</g,'\\u003c');
+ const block=`/* CATALOGUE-START */\nconst CATALOGUE_VERSION = "${Date.now()}";\nconst defaultProducts = ${data};\n/* CATALOGUE-END */`;
+ const url=URL.createObjectURL(new Blob([source.replace(CATALOGUE_BLOCK,()=>block)],{type:'text/html'}));
+ const link=document.createElement('a');link.href=url;link.download='index.html';document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
 });
 renderProducts();
 </script>
