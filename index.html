@@ -5,7 +5,7 @@
 <!-- SECURITY LOCK. Only the two scripts in this file may run. Each has its own sha256 code in the next line.
      Gifts, words, colours and themes can change freely. If a script below is changed, its code must change too:
      open the page with #manage at the end of the address, and it shows the new code. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nLtbLdvMc2Q/IQF2nAqzGugnDnk4IM4JQO2asNj4fVY=' 'sha256-Cb0hVkXHfJbAwhizTdqGJRgAynzCi2PVJy8Iyq7aT8M='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8RPYow217+YU2I2t1+OAK7DBhiS7gRfO41Aet/sy5PM=' 'sha256-Cb0hVkXHfJbAwhizTdqGJRgAynzCi2PVJy8Iyq7aT8M='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -106,6 +106,8 @@ button{cursor:pointer}
 .hero-say h1+p{margin-top:6px;line-height:1.38;max-width:34em}
 .hero-say .btn{margin-top:12px;min-height:44px;font-size:var(--t-body)}
 .hero-say :focus-visible{outline-color:#fff}
+/* these words stand on a photo: they stay white, whatever a theme says about headings */
+#top .hero-card:not(.no-pic) .hero-say :is(h1,p){color:#fff!important;-webkit-text-fill-color:currentColor!important}
 .no-pic .hero-pic,.pic.no-pic{display:none}
 .hero-card.no-pic{min-height:0}.no-pic .hero-say{padding-top:22px;background:none;color:inherit}
 .points{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:20px 16px 0;color:var(--quiet);font-size:var(--t-sub);font-weight:500}
@@ -231,14 +233,17 @@ blockquote{margin:0}
 
 /* Windows slide up from below, as on the phone: one gift, the box, the Instagram step */
 dialog:not([open]){display:none}
+/* decoration of a theme never catches a tap */
+.look ::before,.look ::after,.look::before,.look::after{pointer-events:none!important}
 dialog:focus{outline:none}
 .sheet-dialog{position:fixed;inset:auto 0 0;z-index:70;width:100%;max-width:none;height:auto;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:0;padding:0;border:0;border-radius:var(--r-sheet) var(--r-sheet) 0 0;background:var(--background);color:var(--foreground);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 .sheet-dialog::-webkit-scrollbar{display:none}
 .sheet-dialog::backdrop{background:#00000066}
 .sheet{position:relative;display:grid;gap:16px;align-content:start;padding:0 16px max(18px,env(safe-area-inset-bottom))}
-.small .sheet{padding-top:20px}
 .sheet-top{position:sticky;top:0;z-index:6;height:0;margin:0 -16px -16px}
-.small .sheet-top{margin-top:-20px}
+/* the box and the message window have their title in a bar, so nothing hides under the cross */
+.small .sheet-top{height:auto;margin:0 -16px -8px;padding:22px 70px 8px 16px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+.sheet-top h2{font-size:calc(1.375rem*var(--text))}
 .grab{position:absolute;left:0;right:0;top:0;height:30px;touch-action:none;cursor:grab}
 .grab::before{content:"";position:absolute;left:50%;top:6px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--on-muted);opacity:.32}
 #giftDialog .grab::before{background:#fff;opacity:.85;box-shadow:0 0 3px #0006}
@@ -247,7 +252,8 @@ dialog:focus{outline:none}
 .close .icon{width:20px;height:20px;stroke-width:2.2}
 .close.still{position:static;box-shadow:none;background:var(--muted);color:var(--on-muted)}
 .photos{position:relative;min-width:0;margin:-16px -16px 0}
-.frame{position:relative;width:100%;max-height:62vh;aspect-ratio:1;overflow:hidden;background:var(--muted);color:var(--on-muted)}
+.frame{position:relative;width:100%;max-height:72vh;aspect-ratio:1;overflow:hidden;background:var(--muted);color:var(--on-muted)}
+.bare .frame{aspect-ratio:2.2}
 .strip{display:flex;position:absolute;inset:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .strip:focus-visible{outline-offset:-4px}
 .strip::-webkit-scrollbar{display:none}
@@ -260,8 +266,7 @@ dialog:focus{outline:none}
 .thumbs button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:10px}
 .thumbs img{display:none}
 .info{display:grid;gap:14px;align-content:start;min-width:0}
-.info h2{font-size:calc(1.375rem*var(--text));padding-right:52px}
-.photos+.info h2{padding-right:0}
+.info h2{font-size:calc(1.375rem*var(--text))}
 .info>.price-line{margin-top:-10px}
 .price-line{display:flex;gap:8px;align-items:baseline;font-size:var(--t-head);font-weight:600}
 .price-line s{font-weight:400}
@@ -275,6 +280,7 @@ dialog:focus{outline:none}
 .lines-list>li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 10px 11px 12px}
 .lines-list>li+li::before{left:76px}
 .lines-list .gift-pic{border-radius:min(var(--r-in),12px)}
+.lines-list>li>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .lines-list b{font-weight:600;line-height:1.25;display:block}
 .lines-list p{color:var(--quiet);font-size:var(--t-sub);line-height:1.35}
 .lines-list .off .gift-pic{opacity:.5}
@@ -299,7 +305,8 @@ dialog:focus{outline:none}
   .btn:hover{opacity:.9}.linky:hover,.inside a:hover{text-decoration:underline}
   .gift>a:hover h3{color:var(--link,var(--tint))}
 }
-@container shop (max-width:339px){.gift-say{padding-inline:10px}.filter button{padding-inline:10px}}
+@container shop (max-width:379px){.filter button{padding-inline:9px}.filter span{margin-left:4px}}
+@container shop (max-width:339px){.gift-say{padding-inline:10px}}
 
 /* Wide: tablets, computers, phones on their side */
 @container shop (min-width:740px){
@@ -315,8 +322,9 @@ dialog:focus{outline:none}
   .hero-card{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:420px}
   .hero-pic{position:relative;inset:auto;order:2}
   .hero-pic img{position:absolute;inset:0}
-  .hero-say{align-self:center;padding:44px;background:none;color:inherit}
-  .hero-say h1+p{margin-top:12px;color:var(--quiet);font-size:var(--t-head)}.hero-note{color:var(--link);margin-bottom:6px}
+  .hero-say{display:grid;align-content:center;justify-items:start;align-self:stretch;padding:44px;background:var(--card)!important;color:var(--card-foreground)}
+  .hero-say h1+p{margin-top:12px;font-size:var(--t-head)}.hero-note{margin-bottom:6px}
+  #top .hero-card:not(.no-pic) .hero-say h1{color:var(--card-foreground)!important}#top .hero-card:not(.no-pic) .hero-say p{color:var(--card-quiet)!important}#top .hero-card:not(.no-pic) .hero-say .hero-note{color:var(--tint)!important}
   .hero-say .btn{margin-top:24px;min-height:48px;font-size:calc(1rem*var(--text))}.hero-say :focus-visible{outline-color:var(--tint)}
   .hero-card.no-pic{grid-template-columns:1fr}
   .hero{order:-2}.points{order:-1;gap:6px 30px;padding-top:20px}
@@ -347,7 +355,7 @@ dialog:focus{outline:none}
 .desk #giftDialog .sheet{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 28px;padding:24px}
 .desk #giftDialog .sheet-top{grid-column:1/-1;margin:0 -24px}
 .desk .grab{display:none}
-.desk .photos{margin:0;align-self:start;position:sticky;top:24px}.desk .frame{border-radius:max(0px,var(--r-sheet) - 12px)}
+.desk .photos{margin:0;align-self:start;position:sticky;top:24px}.desk .frame{max-height:62vh;border-radius:max(0px,var(--r-sheet) - 12px)}
 .desk .thumbs{position:static;transform:none;max-width:none;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;background:none;border-radius:0}
 .desk .thumbs button{width:62px;height:62px;overflow:hidden;border-radius:min(var(--r-in),14px);background:var(--muted)}
 .desk .thumbs button::before{display:none}.desk .thumbs img{display:block;width:100%;height:100%;object-fit:cover}
@@ -356,7 +364,7 @@ dialog:focus{outline:none}
 .desk .photos+.info{padding:4px 0 0}.desk .photos+.info h2{padding-right:48px}
 .desk .sheet{--t-body:calc(1rem*var(--text));--t-sub:calc(.875rem*var(--text))}
 .desk #giftDialog .stick{position:static;margin:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-.desk .small .sheet{padding:24px 24px 26px}.desk .small .sheet-top{margin:-24px -24px 0}
+.desk .small .sheet{padding:0 24px 26px}.desk .small .sheet-top{margin:0 -24px -8px;padding:24px 76px 8px 24px}
 .desk .small .acts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 @media (prefers-reduced-motion:no-preference){.desk .sheet-dialog:not([open]){transform:translateY(24px) scale(.98);opacity:0}@starting-style{.desk .sheet-dialog[open]{transform:translateY(24px) scale(.98);opacity:0}}}
 @media (min-width:740px){#toast{bottom:24px}}
@@ -607,7 +615,7 @@ dialog:focus{outline:none}
       <p><a data-chat="whatsapp" href="https://wa.me/919074166816" class="btn chat">WhatsApp</a> <a data-chat="instagram" href="https://ig.me/m/anbinpetti.co" class="btn quiet">Instagram</a></p>
       <p id="failedOwner"></p>
     </div>
-    <noscript><style>.trouble{display:block!important}.tools,.mybox{display:none!important}.grid{min-height:0!important}</style></noscript>
+    <noscript><style>.trouble{display:grid!important;gap:14px;margin-top:16px}.tools,.mybox{display:none!important}.grid{min-height:0!important}</style></noscript>
   </div>
 </section>
 <ul class="points" id="points" data-part="points"></ul>
@@ -681,7 +689,7 @@ dialog:focus{outline:none}
 <!--shop:data-->
 <script type="application/json" id="shop-data">
 {
- "format": 3,
+ "format": 4,
  "version": "1798114796654",
  "products": [
   {
@@ -954,11 +962,11 @@ function receive_(msg) {
 
   const what = core.changes(page.data, next), files = Object.keys(got);
   const note = core.text(msg.note, 300), words = newWords_(page.data, next), alerts = words.concat(note ? ['The message from the manager: ' + note] : []).filter(suspicious_);
-  /* a theme from outside can change what shoppers see, so the owner is asked to look at the page itself */
-  const wears = core.themeOf(next.settings), before = core.themeOf(page.data.settings), dressed = !!wears.style && wears.style !== before.style;
+  /* a theme from outside changes what shoppers see, so the owner is asked to look at the page itself */
+  const wears = core.themeOf(next.settings), before = core.themeOf(page.data.settings), dressed = next.settings.themes.some(t => t.id === wears.id) && JSON.stringify(wears) !== JSON.stringify(before);
   const report = (note ? 'The manager writes: \u201c' + note + '\u201d\n\n' : '') +
     (alerts.length ? 'LOOK CLOSELY. These new words mention a number, a link, an account or a payment. Make sure they are yours:\n' + alerts.map(a => '  - ' + a).join('\n') + '\n\n' : '') +
-    (dressed ? 'LOOK AT THE PAGE. It wears a new theme with styling of its own: \u201c' + wears.name + '\u201d. Open index.html from the folder in your browser and look at the whole page before you publish.\n\n' : '') +
+    (dressed ? 'LOOK AT THE PAGE. It wears a new theme from outside: \u201c' + wears.name + '\u201d. Open index.html from the folder in your browser and look at the whole page before you publish.\n\n' : '') +
     'What changes on the live shop:\n' + (what.gifts.concat(what.page).map(w => '  - ' + w).join('\n') || '  - nothing') +
     (msg.base && String(msg.base) !== page.data.version ? '\n\nThe live shop was changed after the manager started. Check that this list does not undo something.' : '') +
     (files.length ? '\n\nNew photos: ' + files.length + '. Look at them in the folder.' : '') +
@@ -1106,7 +1114,7 @@ addEventListener('load', () => {
    The Drive script gets a copy of this whole function, so both sides follow the same rules.
    Keep it plain: use nothing from outside it, and no ?. or ??, URL, fetch or DOM. */
 function shopCore() {
-  const FORMAT = 3, MOST = 1000;   /* most gifts */
+  const FORMAT = 4, MOST = 1000;   /* most gifts */
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
   const list = v => (Array.isArray(v) ? v : []);
@@ -1343,7 +1351,7 @@ function shopCore() {
   /* Everything the page needs to wear the theme */
   function themeCss(s) {
     const c = themeColours(s), t = themeOf(s);
-    return ':root{' + vars(c.light) + ';' + shapes(s) + '}' + (c.dark ? '\n@media (prefers-color-scheme:dark){:root{' + vars(c.dark) + '}}' : '') + (t.style ? '\n' + limitStyle(t.style, s.look.mode === 'auto' && t.dark ? 'auto' : t.dark && s.look.mode === 'dark' ? 'dark' : 'light') : '');
+    return ':root{' + vars(c.light) + ';' + shapes(s) + '}' + (c.dark ? '\n@media (prefers-color-scheme:dark){:root{' + vars(c.dark) + '}}' : '') + (t.style || t.fix ? '\n' + limitStyle((t.style || '') + '\n' + (t.fix || ''), s.look.mode === 'auto' && t.dark ? 'auto' : t.dark && s.look.mode === 'dark' ? 'dark' : 'light') : '');
   }
   /* For the small previews in the panel */
   const themeVars = s => vars(themeColours(s).light) + ';' + shapes(s);
@@ -1380,7 +1388,7 @@ function shopCore() {
     let deep = 0;
     for (let i = from; i < s.length; i++) {
       const c = s[i];
-      if (c === '"' || c === "'") { const end = s.indexOf(c, i + 1), line = s.indexOf('\n', i); if (end < 0 || (line >= 0 && line < end)) return -2; i = end; }
+      if (c === '"' || c === "'") { const end = s.indexOf(c, i + 1); if (end < 0 || s.slice(i, end).indexOf('\n') >= 0) return -2; i = end; }
       else if (c === '(' || c === '[') deep++;
       else if (c === ')' || c === ']') { if (--deep < 0) return -2; }
       else if (!deep && signs.indexOf(c) >= 0) return i;
@@ -1405,21 +1413,31 @@ function shopCore() {
     for (let i = 0; i < s.length; i++) {
       const c = s[i];
       if (c === '/' && s[i + 1] === '*') { const end = s.indexOf('*/', i + 2); if (end < 0) break; i = end + 1; out += ' '; continue; }
-      if (c === '"' || c === "'") { const end = s.indexOf(c, i + 1), line = s.indexOf('\n', i); if (end >= 0 && (line < 0 || line > end)) { out += s.slice(i, end + 1); i = end; continue; } }
+      if (c === '"' || c === "'") { const end = s.indexOf(c, i + 1); if (end >= 0 && s.slice(i, end).indexOf('\n') < 0) { out += s.slice(i, end + 1); i = end; continue; } }
       out += c;
     }
     return out;
   }
   /* Pictures are welcome when they are part of the text. A link to another website is not. */
   const packed = u => u.replace(/%(?![0-9a-f]{2})/gi, '%25').replace(/[\s"'<>#{}\\^`|()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')).replace(/[^\x20-\x7e]/g, c => { try { return encodeURIComponent(c); } catch (e) { return ''; } });
+  /* A drawing inside the CSS may hold signs such as a flower, but no words and no numbers */
+  function wordless(u) {
+    if (!/^data:image\/svg/i.test(u)) return true; if (/;base64/i.test(u.slice(0, 80))) return false;
+    let t = u; try { t = decodeURIComponent(u.replace(/%(?![0-9a-f]{2})/gi, '%25')); } catch (e) { return false; }
+    if (/<\s*(?:foreignobject|image|script|style|iframe)\b/i.test(t)) return false;
+    return !/[&\p{L}\p{N}]/u.test(t.slice(t.indexOf('<')).replace(/<(title|desc)>[^<]*<\/\1>/gi, '').replace(/<[^<>]*>/g, ''));
+  }
   function tidyValue(name, given, left) {
-    const pics = []; let outside = false, v = given.replace(/\s+/g, ' ').trim();
-    if (name === 'content') {   /* no words: they would escape the owner's check of new words */
+    const pics = []; let outside = false, words = false, v = given.replace(/\s+/g, ' ').trim();
+    /* Nothing that writes into the page: words and numbers there would escape the owner's check of new words */
+    if (name === 'content') {
       const sign = v.replace(/^(["'])(.*)\1$/, '$2').replace(/\\([0-9a-f]{1,6}) ?/gi, (all, x) => { const n = parseInt(x, 16); return n > 0x1f && n < 0x10ffff ? String.fromCodePoint(n) : ''; });
       return /^(?:none|normal)$/.test(v) ? v : Array.from(sign).length <= 3 && !/[\p{L}\p{N}"'\\<>{}]/u.test(sign) ? '"' + sign + '"' : (left.words = 1, '');
     }
-    v = v.replace(/url\(\s*("[^"]*"|'[^']*'|[^"'()]*)\s*\)/gi, (all, inside) => { const u = inside.replace(/^["']|["']$/g, '').trim(); if (/^data:image\/(?:png|jpeg|jpg|webp|gif|avif|svg\+xml)[;,]/i.test(u)) { pics.push('url("' + packed(u) + '")'); return '\u0001'; } outside = true; return ''; });
+    if (/^(?:counter-|quotes$|hyphenate|text-emphasis|-webkit-text-emphasis|string-set$|list-style-image$)/.test(name) || (/^(?:list-style|text-overflow$)/.test(name) && !/^[a-z -]+$/.test(v))) { left.words = 1; return ''; }
+    v = v.replace(/url\(\s*("[^"]*"|'[^']*'|[^"'()]*)\s*\)/gi, (all, inside) => { const u = inside.replace(/^["']|["']$/g, '').trim(); if (!/^data:image\/(?:png|jpeg|jpg|webp|gif|avif|svg\+xml)[;,]/i.test(u)) { outside = true; return ''; } if (!wordless(u)) { words = true; return ''; } pics.push('url("' + packed(u) + '")'); return '\u0001'; });
     if (outside || /url\s*\(|image-set|\bsrc\s*\(|\bimage\s*\(|https?:|\/\//i.test(v)) { left.links = (left.links || 0) + 1; return ''; }
+    if (words) { left.words = 1; return ''; }
     if (!v || /[\\<>{}@;]|\/\*|expression|javascript:|binding/i.test(v) || seek(v, 0, '') !== -1) return '';
     return v.replace(/\u0001/g, () => pics.shift());
   }
@@ -1431,58 +1449,84 @@ function shopCore() {
     });
     return out;
   }
-  const DARK = /^(?::root|html|body)?(?:\.dark|\[data-(?:theme|mode|bs-theme|color-scheme)=["']?dark["']?\])(?![\w-])/i, NIGHT = '@media (prefers-color-scheme:dark)';
-  const SELECTOR = /^[\w\s.#:()[\]="'*>+~^$|,-]+$/;
-  /* CSS rules, taken apart and put together again. Used on every load too, so a file edited by hand gets no other way in. */
-  function tidyStyle(source, left, deep) {
-    left = left || {}; const out = [], night = [];
+  const DARK = /^(?::root|html|body)?(?:\.dark|\[data-(?:theme|mode|bs-theme|color-scheme)=["']?dark["']?\])(?![\w-])/i, NIGHT = '@media (prefers-color-scheme:dark)', DAY = '@media (prefers-color-scheme:light)';
+  const SELECTOR = /^[\w\s.#:()[\]="'*>+~^$|,-]+$/, SCHEME = /^@media (?:screen and )?\( ?prefers-color-scheme ?: ?(dark|light) ?\)$/i;
+  /* CSS rules, taken apart and put together again. Used on every load too, so a file edited by hand gets no other way in.
+     level: how many blocks around it. time: already inside a block for day or night. */
+  function tidyStyle(source, left, level, time) {
+    left = left || {}; level = level || 0; const out = [], night = []; if (level > 5) { left.other = (left.other || 0) + 1; return ''; }
     blocks(source).forEach(b => {
       const head = b.head.replace(/\(\s*width\s*>=?\s*([\w.]+)\s*\)/gi, '(min-width:$1)').replace(/\(\s*width\s*<=?\s*([\w.]+)\s*\)/gi, '(max-width:$1)').replace(/:not\((?:\.light|\.dark|\[data-[\w-]+=["']?(?:light|dark)["']?\])\)/gi, '');
       if (b.body === null) { if (/^@import[^]*\/\//i.test(head) && !/fonts\.googleapis\.com/i.test(head)) left.links = (left.links || 0) + 1; return; }
       if (head.charAt(0) === '@') {
-        if (/^@layer\b/i.test(head)) { const inner = tidyStyle(b.body, left, deep); if (inner) out.push(inner); return; }
+        const scheme = SCHEME.exec(head);
+        if (/^@layer\b/i.test(head)) { const inner = tidyStyle(b.body, left, level + 1, time); if (inner) out.push(inner); return; }
         if (/^@(?:-webkit-)?keyframes [a-z][\w-]{0,40}$/i.test(head)) {
           const steps = blocks(b.body).filter(x => x.body !== null && /^(?:from|to|[\d.]+%)(?: ?, ?(?:from|to|[\d.]+%))*$/i.test(x.head)).map(x => x.head + '{' + tidyRule(x.body, left).join(';') + '}');
           if (steps.length) out.push(head + '{' + steps.join('') + '}'); return;
         }
-        if (/^@media ?\( ?prefers-color-scheme ?: ?dark ?\)$/i.test(head) && !deep) { const inner = tidyStyle(b.body, left, 1); if (inner) night.push(inner); return; }
-        if (/^@(?:media|supports|container)\b[\w\s():.,%/-]+$/i.test(head) && !/prefers-color-scheme/i.test(head) && seek(head, 0, '') === -1 && (deep || 0) < 3) { const inner = tidyStyle(b.body, left, (deep || 0) + 2); if (inner) out.push(head.replace(/\s+/g, ' ') + '{\n' + inner + '\n}'); return; }
+        if (scheme && !time) { const inner = tidyStyle(b.body, left, level + 1, true); if (inner) /dark/i.test(scheme[1]) ? night.push(inner) : out.push(DAY + '{\n' + inner + '\n}'); return; }
+        if (/^@(?:media|supports|container)\b[\w\s():.,%/-]+$/i.test(head) && !/prefers-color-scheme/i.test(head) && seek(head, 0, '') === -1) { const inner = tidyStyle(b.body, left, level + 1, time); if (inner) out.push(head.replace(/\s+/g, ' ') + '{\n' + inner + '\n}'); return; }
         if (/^@font-face/i.test(head)) left.links = (left.links || 0) + 1; else if (!/^@(?:theme|utility|custom-variant|variant|source|config|plugin|tailwind|property|page)\b/i.test(head)) left.other = (left.other || 0) + 1;
         return;
       }
       if (/[{}]/.test(b.body)) { left.other = (left.other || 0) + 1; return; }   /* rules inside rules */
       const body = tidyRule(b.body, left).join(';'), names = parts(head, ',').map(x => x.replace(/\s+/g, ' ')).filter(x => SELECTOR.test(x) && !/^[>+~]/.test(x)); if (!body || !names.length) return;
-      const day = names.filter(x => !DARK.test(x)), late = names.filter(x => DARK.test(x)).map(x => x.replace(DARK, '').trim() || ':root').map(x => (/^[.:[#]/.test(x) || /^[a-z*]/i.test(x) ? x : '')).filter(Boolean);
-      if (day.length) out.push(day.join(',') + '{' + body + '}'); if (late.length) (deep === 1 ? out : night).push(late.join(',') + '{' + body + '}');
+      const day = names.filter(x => !DARK.test(x)), late = names.filter(x => DARK.test(x)).map(x => x.replace(DARK, '').trim() || ':root').filter(x => /^[.:[#a-z*]/i.test(x));
+      if (day.length) out.push(day.join(',') + '{' + body + '}'); if (late.length) (time ? out : night).push(late.join(',') + '{' + body + '}');
     });
     if (night.length) out.push(NIGHT + '{\n' + night.join('\n') + '\n}');
     return out.join('\n');
   }
+  /* What a theme may change, so the shop keeps working whatever somebody wrote.
+     The page itself: its ground and its letters. Layers or places there could lay the shop over the manager's panel.
+     Everything at once (*) and plain elements such as button or p: paint, not spacing and places.
+     Parts with a name: also spacing and shape, but they stay visible, in their place, and with text that is not too big. */
+  const PAINT = /^(?:--|background|color$|fill$|stroke|font|letter-spacing$|word-spacing$|text-(?!indent|overflow|wrap)|-webkit-text-|-webkit-background-clip$|accent-color$|caret-color$|-webkit-font-smoothing$|-moz-osx-font-smoothing$)/, FINISH = /^(?:border|outline|box-shadow$|transition|filter$|backdrop-filter$|-webkit-backdrop-filter$|cursor$|scrollbar-|-webkit-tap|box-sizing$|mix-blend-mode$|line-height$)/;
+  const FIXED = /\.(?:top|tabs|stick|sheet-top|close|strip|thumbs|count|tag|grab|hero-pic|skip|sr|offscreen|sheet)(?![\w-])[^\s>+~]*$/;
+  function allowed(kind, sel, d) {
+    const at = d.indexOf(':'), name = d.slice(0, at), v = d.slice(at + 1).replace(/\s*!important$/, '');
+    if (name.slice(0, 2) === '--') return true; if (name === 'font' || name === 'all' || name === 'zoom') return false;
+    const sizes = (v.match(/-?\d*\.?\d+(?:px|rem|em|vh|vw|dvh|svh|lvh|vmin|vmax|%)/g) || []).map(x => { const n = parseFloat(x); return /(?:px)$/.test(x) ? n : /em$/.test(x) ? n * 16 : n * 1000; }), big = most => sizes.some(n => Math.abs(n) > most);
+    if (name === 'font-size') return /^\d*\.?\d+(?:px|rem|em)$/.test(v) && (kind === 'extra' ? !big(64) : kind === 'part' && sizes[0] >= 11 && !big(/em$/.test(v) && !/rem$/.test(v) ? 18 : 30));
+    if (kind === 'page') return PAINT.test(name) || name === 'line-height'; if (kind === 'plain') return PAINT.test(name) || FINISH.test(name);
+    if (kind === 'extra') return true;   /* ::before and ::after are only decoration */
+    if ((/^(?:margin|padding)/.test(name) && big(40)) || (/^(?:min-)?(?:height|width)$/.test(name) && !/^(?:100%|auto)$/.test(v) && big(480)) || (name === 'filter' && /opacity|brightness\(0/.test(v))) return false;
+    return !(name === 'display' && /^(?:none|contents)$/.test(v)) && !/^(?:visibility|z-index|pointer-events|float|contain|content-visibility|touch-action|order|text-indent|user-select|-webkit-user-select)$/.test(name) && !(name === 'opacity' && !(parseFloat(v) >= 0.4)) && !(name === 'position' && (v !== 'relative' || FIXED.test(sel)));
+  }
   /* Every rule gets the shop in front of it, so it cannot reach the panel. .look is the shop page and its windows. */
   function limitStyle(style, mode) {
-    const one = (sel, vars) => {
-      const root = /^(?::root|html|body)(?![\w-])/i, inside = x => (/^[>+~,]/.test(x) ? '' : '.look ' + x); let rest = sel.trim(), all = false;
+    const one = sel => {
+      const root = /^(?::root|html|body)(?![\w-])/i, inside = x => (/^[>+~,]/.test(x) ? null : { sel: '.look ' + x, kind: /::?(?:before|after|placeholder|selection|-webkit-scrollbar[\w-]*)$/i.test(x) ? 'extra' : /[.#[]/.test(x) && !/::?(?:marker|first-letter|first-line)$/i.test(x) ? 'part' : 'plain' }); let rest = sel.trim(), all = false;
       while (root.test(rest)) { all = true; rest = rest.replace(root, ''); const next = rest.replace(/^[\s>]+/, ''); if (root.test(next)) rest = next; }
       if (!all) return inside(rest);
       /* what follows the page itself in the file is the panel: "body + x" must not find it */
-      const end = seek(rest, 0, ' >+~'); if (end === -2 || (end >= 0 && /^\s*[+~]/.test(rest.slice(end)))) return '';
+      const end = seek(rest, 0, ' >+~'); if (end === -2 || (end >= 0 && /^\s*[+~]/.test(rest.slice(end)))) return null;
       if (/^[\s>]+\S/.test(rest)) return inside(rest.replace(/^[\s>]+/, ''));
-      return (vars ? '.look' : '#shop') + rest.replace(/[\s>]+$/, '');
+      rest = rest.replace(/[\s>]+$/, ''); return { sel: '#shop' + rest, kind: /::(?:before|after)$/i.test(rest) ? 'extra' : 'page', names: '.look' + rest };
     };
-    const rule = (head, body) => { const names = parts(head, ','), own = parts(body, ';'), a = own.filter(d => /^--/.test(d)), b = own.filter(d => !/^--/.test(d)), put = (list, v) => { const n = names.map(x => one(x, v)).filter(Boolean); return list.length && n.length ? n.join(',') + '{' + list.join(';') + '}' : ''; }; return put(a, true) + put(b, false); };
-    const all = (s, deep) => blocks(s).map(b => {
+    const rule = (head, body) => {
+      const own = parts(body, ';'), groups = {}; let out = '';
+      parts(head, ',').map(one).filter(Boolean).forEach(x => {
+        const list = own.filter(d => allowed(x.kind, x.sel, d)), names = x.names ? list.filter(d => /^--/.test(d)) : [], rest = x.names ? list.filter(d => !/^--/.test(d)) : list;
+        /* names a theme gives its own colours are needed in the windows too */
+        if (names.length) (groups[names.join(';')] = groups[names.join(';')] || []).push(x.names); if (rest.length) (groups[rest.join(';')] = groups[rest.join(';')] || []).push(x.sel);
+      });
+      Object.keys(groups).forEach(k => { out += (out ? '\n' : '') + groups[k].join(',') + '{' + k + '}'; }); return out;
+    };
+    const all = s => blocks(s).map(b => {
       if (b.body === null) return '';
       if (/^@(?:-webkit-)?keyframes/i.test(b.head)) return b.head + '{' + b.body + '}';
-      if (b.head === NIGHT) return mode === 'light' ? '' : mode === 'dark' ? all(b.body, deep + 1) : NIGHT + '{' + all(b.body, deep + 1) + '}';
-      if (b.head.charAt(0) === '@') return b.head + '{' + all(b.body, deep + 1) + '}';
+      if (b.head === NIGHT || b.head === DAY) { const mine = b.head === NIGHT ? 'dark' : 'light', inner = mode === 'auto' || mode === mine ? all(b.body) : ''; return !inner ? '' : mode === 'auto' ? b.head + '{\n' + inner + '\n}' : inner; }
+      if (b.head.charAt(0) === '@') { const inner = all(b.body); return inner && b.head + '{\n' + inner + '\n}'; }
       return rule(b.head, b.body);
     }).filter(Boolean).join('\n');
-    return all(style, 0);
+    return all(style);
   }
   /* What other tools call the same thing */
   const ALSO = { background: 'bg|page|page-bg|background-color|bg-color|body-bg|base', foreground: 'text|fg|text-color|ink|color-text|body-color|text-primary', card: 'surface|card-bg|card-background|panel|bg-card|surface-1|popover', 'card-foreground': 'card-text|on-surface|text-card', primary: 'accent|brand|main|primary-color|accent-color|brand-color|color-accent|button|button-bg', 'primary-foreground': 'on-primary|button-text|primary-text|accent-foreground|accent-text', muted: 'surface-2|fill|bg-muted|surface-muted|subtle|chip', 'muted-foreground': 'text-muted|muted-text|text-secondary|text-light|secondary-text|text-soft', border: 'line|outline|divider|border-color|input', secondary: 'secondary-color', 'secondary-foreground': 'on-secondary' };
   function pickColours(own, ground) {
-    const found = {}, value = k => { let v = own[k]; for (let i = 0; i < 6 && v !== undefined; i++) { const m = String(v).match(/^var\(\s*--([\w-]+)\s*(?:,([^()]*))?\)$/); if (!m) break; v = own[m[1]] !== undefined ? own[m[1]] : m[2]; } return v; };
+    const found = {}, value = k => { let v = has(own, k) ? own[k] : undefined; for (let i = 0; i < 6 && v !== undefined; i++) { const m = String(v).match(/^var\(\s*--([\w-]+)\s*(?:,([^()]*))?\)$/); if (!m) break; v = has(own, m[1]) ? own[m[1]] : m[2]; } return v; };
     COLOURS.forEach(k => { [k].concat(String(ALSO[k] || '').split('|')).some(n => { const v = value(n), c = v === undefined ? null : colourOf(v); if (c) found[k] = c; return !!c; }); });
     const back = found.background ? over(found.background, ground) : '', out = {};
     COLOURS.forEach(k => { if (found[k]) out[k] = k === 'background' ? back : over(found[k], /^card|^border|^muted|^secondary/.test(k) && k !== 'card' && found.card ? over(found.card, back || ground) : back || ground); });
@@ -1491,10 +1535,12 @@ function shopCore() {
   /* Reads a theme that was made somewhere else: CSS from a theme site, the answer of an AI, a theme file, also JSON.
      Returns null when there is nothing to use in it. */
   function readTheme(input) {
-    let s = String(input === null || input === undefined ? '' : input).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').slice(0, 400000), name = '';
-    const fenced = []; s.replace(/```[ \t]*([\w+-]*)[^\n]*\n([\s\S]*?)(?:```|$)/g, (all, kind, inside) => { if (/^(?:|css|scss|less|json|jsonc|text|txt|html)$/i.test(kind)) fenced.push(inside); return ''; });
+    let s = String(input === null || input === undefined ? '' : input).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').slice(0, 200000), name = '';
+    /* code between ``` marks, as an AI answers */
+    const fenced = []; let open = null; if (s.indexOf('```') >= 0) { s.split('\n').forEach(l => { const m = l.match(/^\s*```+\s*([\w+-]*)/); if (!m) { if (open) open.push(l); } else if (open) { fenced.push(open.join('\n')); open = null; } else open = /^(?:|css|scss|less|json|jsonc|text|txt|html)$/i.test(m[1]) ? [] : { push: () => 0, join: () => '' }; }); if (open) fenced.push(open.join('\n')); }
     if (fenced.some(x => /--[\w-]+["']?\s*:|\{/.test(x))) s = fenced.join('\n');
-    if (/<style[\s>]/i.test(s)) { const links = (s.match(/<link[^>]+fonts\.googleapis\.com[^>]*>/gi) || []).map(x => '@import url("' + ((x.match(/href=["']([^"']+)/i) || [])[1] || '') + '");').join('\n'); s = links + '\n' + (s.match(/<style[^>]*>[\s\S]*?(?:<\/style>|$)/gi) || []).map(x => x.replace(/^<style[^>]*>|<\/style>$/gi, '')).join('\n'); }
+    /* a whole web page: only its styles, and which letters it asks for */
+    if (/<style[\s>]/i.test(s)) { const low = s.toLowerCase(), found = []; for (let i = 0; found.length < 50;) { const at = low.indexOf('<style', i), from = at < 0 ? -1 : low.indexOf('>', at); if (from < 0) break; const to = low.indexOf('</style', from); found.push(s.slice(from + 1, to < 0 ? s.length : to)); if (to < 0) break; i = to + 7; } const ask = s.match(/https:\/\/fonts\.googleapis\.com\/css2?\?[^"'\s<>]+/g) || []; s = ask.slice(0, 5).map(x => '@import url("' + x + '");').join('\n') + '\n' + found.join('\n'); }
     if (/^\s*\{\s*["}]/.test(s)) {
       let j; try { j = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch (e) { return null; }
       const sets = obj(obj(j).cssVars || obj(j).styles || j), kebab = k => String(k).replace(/^--/, '').replace(/[A-Z]/g, x => '-' + x.toLowerCase()), rows = o => Object.keys(obj(o)).filter(k => typeof o[k] === 'string' || typeof o[k] === 'number').map(k => '--' + kebab(k) + ':' + o[k]).join(';');
@@ -1509,12 +1555,12 @@ function shopCore() {
     s = noRemarks(s);
     /* the colours stand in :root and .dark, sometimes wrapped in something else */
     const day = {}, dusk = {}, rest = [], read = (body, into) => { parts(body, ';').forEach(d => { const m = d.match(/^--([\w-]+)\s*:\s*([\s\S]+)$/); if (m) into[m[1].toLowerCase().replace(/^color-/, '')] = m[2].replace(/\s+/g, ' ').replace(/\s*!important$/i, '').trim(); }); };
-    const sort = (source, night) => blocks(source).forEach(b => {
+    const sort = (source, night, level) => (level || 0) < 6 && blocks(source).forEach(b => {
       const head = b.head.replace(/:not\((?:\.light|\.dark|\[data-[\w-]+=["']?(?:light|dark)["']?\])\)/gi, '');
       if (b.body === null) return rest.push(head + ';');
-      if (/^@layer\b/i.test(head)) return sort(b.body, night);
-      if (/^@media ?\( ?prefers-color-scheme ?: ?dark ?\)$/i.test(head)) return sort(b.body, true);
-      if (/^@media ?\( ?prefers-color-scheme ?: ?light ?\)$/i.test(head)) return sort(b.body, night);
+      if (/^@layer\b/i.test(head)) return sort(b.body, night, (level || 0) + 1);
+      if (/^@media ?\( ?prefers-color-scheme ?: ?dark ?\)$/i.test(head)) return sort(b.body, true, (level || 0) + 1);
+      if (/^@media ?\( ?prefers-color-scheme ?: ?light ?\)$/i.test(head)) return sort(b.body, night, (level || 0) + 1);
       if (/^@theme\b/i.test(head)) { const o = {}; read(b.body, o); Object.keys(o).forEach(k => { if (!/var\(/.test(o[k]) && day[k] === undefined) day[k] = o[k]; }); return; }
       const names = /[{}]/.test(b.body) || head.charAt(0) === '@' ? [] : parts(head, ','), late = names.some(x => DARK.test(x) && !x.replace(DARK, '').trim()), root = names.some(x => /^(?::root|html|body|:host|\.light|\[data-theme=["']?light["']?\])(?:\.light|\[data-theme=["']?light["']?\])?$/i.test(x));
       if (late || root) { read(b.body, late || night ? dusk : day); const plain = parts(b.body, ';').filter(d => !/^--/.test(d)).join(';'); if (plain) rest.push((late || night ? NIGHT + '{' : '') + ':root{' + plain + '}' + (late || night ? '}' : '')); return; }
@@ -1523,7 +1569,7 @@ function shopCore() {
     sort(s, false);
     const left = {}, light = pickColours(day, '#ffffff'), dark = Object.keys(dusk).length ? pickColours(Object.assign({}, day, dusk), '#000000') : null; let style = tidyStyle(rest.join('\n'), left);
     /* names of its own that the styling uses */
-    const used = (from, css) => { const out = {}, add = t => String(t).replace(/var\(\s*--([\w-]+)/g, (all, k) => { if (COLOURS.indexOf(k) < 0 && from[k] !== undefined && !has(out, k)) { out[k] = from[k]; add(from[k]); } return ''; }); add(css); return Object.keys(out).map(k => '--' + k + ':' + out[k]).join(';'); };
+    const used = (from, css) => { const out = {}, look = [css]; while (look.length) look.pop().replace(/var\(\s*--([\w-]+)/g, (all, k) => { if (COLOURS.indexOf(k) < 0 && has(from, k) && !has(out, k)) { out[k] = from[k]; look.push(String(from[k])); } return ''; }); return Object.keys(out).map(k => '--' + k + ':' + out[k]).join(';'); };
     const mine = used(day, style), late = used(dusk, style); if (mine || late) style = tidyStyle((mine ? ':root{' + mine + '}' : '') + (late ? NIGHT + '{:root{' + late + '}}' : '') + '\n' + style, left);
     const first = keys => keys.map(k => day[k]).filter(v => v !== undefined && !/var\(/.test(v))[0], radius = keys => { const v = keys.map(k => lengthOf(day[k])).filter(x => x !== null); return v.length ? v[0] : null; };
     /* plain CSS without names for the letters: what the page and its headings use */
@@ -1542,15 +1588,16 @@ function shopCore() {
   }
   function cleanTheme(raw) {
     const t = obj(raw), set = v => { const o = obj(v), out = {}; COLOURS.forEach(k => { if (HEX.test(o[k])) out[k] = o[k].toLowerCase(); }); return out; }, dark = t.dark ? set(t.dark) : null;
-    const shadow = typeof t.shadow === 'string' && t.shadow.length < 400 && /^(?:none|[\w\s().,%#/-]+)$/.test(t.shadow) && !/url|var|image/i.test(t.shadow) && seek(t.shadow, 0, '') === -1 ? t.shadow.replace(/\s+/g, ' ').trim() : '';
+    /* a shadow of a card, not one that paints over the whole page */
+    const shadow = typeof t.shadow === 'string' && t.shadow.length < 400 && /^[\w\s().,%#/-]+$/.test(t.shadow) && !/url|var|image|none/i.test(t.shadow) && seek(t.shadow, 0, '') === -1 && (t.shadow.match(/-?\d*\.?\d+(?:[a-z]+)/gi) || []).every(x => /(?:px|deg)$/i.test(x) ? Math.abs(parseFloat(x)) <= (/deg$/i.test(x) ? 360 : 60) : /r?em$/i.test(x) && Math.abs(parseFloat(x)) <= 4) ? t.shadow.replace(/\s+/g, ' ').trim() : '';
     return { id: /^own-[a-z0-9]{1,24}$/.test(t.id) ? t.id : 'own', name: text(t.name, 40) || 'My theme', light: set(t.light), dark: dark && dark.background ? dark : null, radius: typeof t.radius === 'number' && t.radius >= 0 && t.radius <= 40 ? Math.round(t.radius * 10) / 10 : null,
-      sans: families(t.sans).join(', '), heading: families(t.heading).join(', '), web: list(t.web).filter(w => typeof w === 'string' && WEB_FONT.test(w) && [webFont(t.sans), webFont(t.heading)].indexOf(w.split(':')[0]) >= 0).slice(0, 2), shadow: shadow, style: cleanStyle(t.style) };
+      sans: families(t.sans).join(', '), heading: families(t.heading).join(', '), web: list(t.web).filter(w => typeof w === 'string' && WEB_FONT.test(w) && [webFont(t.sans), webFont(t.heading)].indexOf(w.split(':')[0]) >= 0).slice(0, 2), shadow: shadow, style: cleanStyle(t.style), fix: typeof t.fix === 'string' ? cleanStyle(t.fix) : null, dayOnly: t.dayOnly === true };
   }
   /* A theme as a file, to change it and bring it back */
   function themeFile(t) {
     const say = { background: 'the page', foreground: 'text on the page', card: 'cards, lists and windows', 'card-foreground': 'text on them', primary: 'main buttons and links', 'primary-foreground': 'text on main buttons', secondary: 'quiet buttons', 'secondary-foreground': 'text on quiet buttons', muted: 'quiet areas', 'muted-foreground': 'quieter text', border: 'thin lines' };
     const rows = set => COLOURS.filter(k => set[k]).map(k => '  --' + k + ': ' + set[k] + ';' + ' '.repeat(Math.max(1, 22 - k.length)) + '/* ' + say[k] + ' */').join('\n'), letters = t.letters ? { sans: { system: 'system-ui', rounded: 'ui-rounded, Nunito', classic: 'DM Sans', soft: 'Anek Malayalam', story: 'Hind Madurai' }[t.letters], heading: { system: 'system-ui', rounded: 'ui-rounded, Nunito', classic: 'Playfair Display', soft: 'Arima', story: 'Laila' }[t.letters] } : t;
-    return '/* Theme: ' + t.name.replace(/\*\//g, '') + ' */\n:root {\n' + rows(t.light) + (typeof t.radius === 'number' ? '\n  --radius: ' + t.radius + 'px;' : '') + (letters.sans ? '\n  --font-sans: ' + letters.sans + ';' : '') + (letters.heading ? '\n  --font-heading: ' + letters.heading + ';' : '') + (t.shadow ? '\n  --shadow: ' + t.shadow + ';' : '') + '\n}\n' + (t.dark ? '\n/* for phones in dark mode */\n.dark {\n' + rows(t.dark) + '\n}\n' : '') + (t.style ? '\n/* its own styling */\n' + t.style.replace(/;(?=[\w-]+:)/g, '; ') + '\n' : '');
+    return '/* Theme: ' + t.name.replace(/\*/g, '') + ' */\n:root {\n' + rows(t.light) + (typeof t.radius === 'number' ? '\n  --radius: ' + t.radius + 'px;' : '') + (letters.sans ? '\n  --font-sans: ' + letters.sans + ';' : '') + (letters.heading ? '\n  --font-heading: ' + letters.heading + ';' : '') + (t.shadow ? '\n  --shadow: ' + t.shadow + ';' : '') + '\n}\n' + (t.dark ? '\n/* for phones in dark mode */\n.dark {\n' + rows(t.dark) + '\n}\n' : '') + (t.style ? '\n/* its own styling */\n' + t.style.replace(/;(?=[\w-]+:)/g, '; ') + '\n' : '');
   }
 
   /* --- The one cleaner every piece of shop data goes through --- */
@@ -1744,7 +1791,7 @@ function shopCore() {
     return { version: old[1], settings: JSON.parse(old[2]), products: JSON.parse(old[3]) };
   }
 
-  return { FORMAT, MOST, TEXTS, STATUS, SECTIONS, AREAS, OWNER_ONLY, THEMES, ACCENTS, LETTERS, CORNERS, MODES, SIZES, COLOURS, FIRST_THEME, MOST_THEMES, MOST_STYLE, PHOTO_FILE, bare, spot, text, photo, link, siteLink, phone, handle, number, readPrice, money, lowest, priceLabel, contrast, readable, colourOf, tones, themeOf, themeColours, themeVars, themeCss, lettersOf, webFont, fontLink, fontLinks, readTheme, cleanTheme, tidyStyle, limitStyle, themeFile, clean, same, keyOf, merge, photoFiles, changes, build, readPage, between };
+  return { FORMAT, MOST, TEXTS, STATUS, SECTIONS, AREAS, OWNER_ONLY, THEMES, ACCENTS, LETTERS, CORNERS, MODES, SIZES, COLOURS, FIRST_THEME, MOST_THEMES, MOST_STYLE, PHOTO_FILE, bare, spot, text, photo, link, siteLink, phone, handle, number, readPrice, money, lowest, priceLabel, contrast, readable, colourOf, over, parts, tones, themeOf, themeColours, themeVars, themeCss, lettersOf, webFont, fontLink, fontLinks, readTheme, cleanTheme, tidyStyle, limitStyle, themeFile, clean, same, keyOf, merge, photoFiles, changes, build, readPage, between };
 }
 
 /* ---------- 2. Small tools ---------- */
@@ -2210,13 +2257,13 @@ function gallery(g) {
   return h('div', { class: 'photos' }, frame, many && h('div', { class: 'thumbs' }, thumbs));
 }
 /* The top of a window: a handle to pull it down, as on the phone, and a cross */
-function sheetTop() {
+function sheetTop(id, title) {
   const grab = h('div', { class: 'grab', 'aria-hidden': 'true' }); let from = null, by = 0;
   const end = () => { if (from === null) return; const d = grab.closest('dialog'); from = null; d.style.transition = ''; d.style.transform = ''; if (by > 90) nav.back(); by = 0; };
   grab.addEventListener('pointerdown', e => { from = e.clientY; by = 0; try { grab.setPointerCapture(e.pointerId); } catch (x) { /* already gone */ } });
   grab.addEventListener('pointermove', e => { if (from === null) return; by = Math.max(0, e.clientY - from); const d = grab.closest('dialog'); d.style.transition = 'none'; d.style.transform = `translateY(${by}px)`; });
   grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', () => { by = 0; end(); });
-  return h('div', { class: 'sheet-top' }, grab, h('button', { type: 'button', class: 'close', 'aria-label': 'Close', onclick: () => nav.back() }, icon('close')));
+  return h('div', { class: 'sheet-top' }, grab, title && h('h2', { id }, title), h('button', { type: 'button', class: 'close', 'aria-label': 'Close', onclick: () => nav.back() }, icon('close')));
 }
 async function shareGift(g) {
   const url = location.href.split('#')[0] + '#gift=' + encodeURIComponent(g.code), data = { title: g.name, text: `${g.name}, ${core.priceLabel(g)}`, url };
@@ -2234,7 +2281,7 @@ function chatButtons(message, start) {
 async function showChat(message) {
   const d = $('chatDialog'), copied = copyText(message), say = h('p', null), words = h('textarea', { readonly: true, rows: 8, value: message, 'aria-label': 'Your message' });
   const tell = ok => { say.textContent = ok ? 'Your message is copied. Open the chat, press and hold the message box, and choose Paste.' : 'Copy this message. Then open the chat and paste it there.'; if (!ok) words.select(); };
-  fill(d, h('div', { class: 'sheet' }, sheetTop(), h('div', { class: 'info' }, h('h2', { id: 'chatTitle' }, 'Paste it in Instagram'), say, words,
+  fill(d, h('div', { class: 'sheet' }, sheetTop('chatTitle', 'Paste it in Instagram'), h('div', { class: 'info' }, say, words,
     h('div', { class: 'acts' }, h('a', { class: 'btn main', href: instagramLink(), target: '_blank', rel: 'noopener noreferrer', onclick: () => { if (nav.under === 'box') box.sent = true; } }, icon('instagram'), 'Open the chat'), h('button', { type: 'button', class: 'btn quiet', onclick: async () => { const ok = await copyText(message); tell(ok); if (ok) toast('Copied.'); } }, 'Copy again')))));
   openDialog('chatDialog'); tell(await copied);
 }
@@ -2251,7 +2298,7 @@ function openBox() {
   /* the date is checked on leaving the field: while a year is being typed it is not whole yet */
   const detail = (key, label, el) => { el.id = 'box-' + key; el.value = det[key]; el.classList.toggle('set', !!el.value); el.addEventListener('input', () => { det[key] = el.value; el.classList.toggle('set', !!el.value); box.save(); }); return h('label', { class: 'cell' }, label, el); };
   const message = () => orderMessage(box.ready().filter(x => x.ok), det);
-  fill(d, h('div', { class: 'sheet' }, sheetTop(), h('div', { class: 'info' }, h('h2', { id: 'boxTitle' }, 'My box'),
+  fill(d, h('div', { class: 'sheet' }, sheetTop('boxTitle', 'My box'), h('div', { class: 'info' },
     !items.length ? [h('div', { class: 'empty-box' }, icon('box'), h('p', null, 'Nothing in it yet. Open a gift and add it here, or order one gift right away in a chat.')), h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn main', onclick: () => { nav.back(); setTimeout(() => $('gifts').scrollIntoView(), 300); } }, 'See the gifts'))] : [
       h('ul', { class: 'lines-list list card' }, items.map(line)),
       t.sum > 0 && h('p', { class: 'sum' }, h('span', null, 'Listed total'), h('b', null, `${t.open ? 'from ' : ''}${core.money(t.sum)}`)),
@@ -2362,7 +2409,7 @@ async function showPanel(name) {
   if (nav.read() === 'manage') nav.tidy();
   /* on a phone the Back button closes the panel, so it gets a step of its own */
   if (!wide.matches && !panel.step) panelStep();
-  showTab(name || panel.tab); fitPanel(); $('panelBody').focus({ preventScroll: true });
+  lookAgain(); showTab(name || panel.tab); fitPanel(); $('panelBody').focus({ preventScroll: true });
   photos.tidy([shop, live, ...(draft && draft.sentData ? [draft.sentData] : []), ...undoSteps.map(s => s.data)].flatMap(core.photoFiles).concat(panel.form ? panel.form.form.images.map(core.bare) : []));   /* photos nobody uses any more */
   if (['behind', 'older'].includes(draftState())) await settleDraft(); else if (draft && draft.news) await tellNews(); else await checkLive(panel.tab === 'publish');
 }
@@ -2677,17 +2724,19 @@ const dressed = (theme, themes, look) => ({ themes: themes || [], look: { theme,
 const chips = (name, id, list, chosen, run) => [h('span', { class: 'p-label', id: 'chips-' + id }, name), h('div', { class: 'p-chips', role: 'group', 'aria-labelledby': 'chips-' + id }, list.map(([key, label]) => h('button', { type: 'button', class: 'p-btn chip', id: `${id}-${key}`, 'aria-pressed': String(chosen === key), onclick: () => run(key, label) }, label)))];
 function lookTab() {
   if (panel.mode === 'theme' && panel.fresh) return themeForm();
-  const s = shop.settings, look = s.look, now = core.themeOf(s), own = s.themes.find(t => t.id === look.theme), set = (label, edit) => { change(label, d => edit(d.settings.look)); again(); };
-  const card = (key, t, when) => h('button', { type: 'button', class: 'p-theme', id: 'theme-' + key, 'aria-pressed': String(look.theme === key), onclick: () => set(`theme ${t.name}`, x => { x.theme = key; x.colour = x.letters = x.corners = ''; x.mode = 'auto'; }) }, themeDemo(dressed(key, s.themes)), h('b', null, t.name), h('small', null, when));
-  const pick = typing(() => change('button colour', d => { d.settings.look.colour = colour.value; }, 'colour')), named = Object.entries(core.ACCENTS), isOwn = look.colour && !named.some(([, c]) => c === look.colour);
+  const s = shop.settings, look = s.look, now = core.themeOf(s), own = s.themes.find(t => t.id === look.theme);
+  /* another button colour can make the styling of a theme hard to read, so the shop looks at itself again */
+  const set = (label, edit) => { change(label, d => { const l = d.settings.look, colour = l.colour; edit(l); const at = d.settings.themes.findIndex(t => t.id === l.theme); if (at >= 0 && d.settings.themes[at].style && l.colour !== colour) { const t = d.settings.themes[at]; t.fix = tryOn(t, { colour: l.colour }).theme.fix; } }); again(); };
+  const card = (key, t, when) => h('button', { type: 'button', class: 'p-theme', id: 'theme-' + key, 'aria-pressed': String(look.theme === key), onclick: () => set(`theme ${t.name}`, x => { x.theme = key; x.colour = x.letters = x.corners = ''; x.mode = t.dayOnly ? 'light' : 'auto'; }) }, themeDemo(dressed(key, s.themes)), h('b', null, t.name), h('small', null, when));
+  const pick = typing(() => change('button colour', d => { d.settings.look.colour = colour.value; const t = d.settings.themes.find(x => x.id === d.settings.look.theme); if (t && t.style) t.fix = tryOn(t, { colour: colour.value }).theme.fix; }, 'colour')), named = Object.entries(core.ACCENTS), isOwn = look.colour && !named.some(([, c]) => c === look.colour);
   const colour = h('input', { type: 'color', id: 'ownColour', value: look.colour || core.themeColours(s).light.primary, 'aria-label': 'A colour of your own', oninput: pick.oninput, onchange: () => { pick.onchange(); again(); } });
   const swatch = (key, label, value) => { const b = h('button', { type: 'button', class: 'p-swatch', id: 'colour-' + key, 'aria-label': label, title: label, 'aria-pressed': String(look.colour === value), onclick: () => set(value ? `${label.toLowerCase()} buttons` : 'the colour of the theme', x => { x.colour = value; }) }, h('i')); b.firstChild.style.background = value || core.themeColours(dressed(look.theme, s.themes, { mode: look.mode })).light.primary; return b; };
   loadLetters();
   return [
     h('div', { class: 'p-buttons' }, button([icon('plus'), 'Add a theme'], 'main', () => (s.themes.length >= core.MOST_THEMES ? ask('Enough themes', `${core.MOST_THEMES} themes of your own is the most. Delete one first.`, [['OK', null, 'main']]) : openTheme()), { id: 'addTheme' })),
+    own && h('section', { class: 'p-card', id: 'ownTheme' }, h('h3', null, own.name), own.dayOnly && h('p', { class: 'p-note' }, look.mode === 'light' ? 'Its dark version is hard to read, so the shop stays light, also at night.' : 'Its dark version is hard to read. Better choose "Light" below.'), own.fix && h('p', { class: 'p-small' }, 'Some of its texts were hard to read. They have another colour now.'), h('div', { class: 'p-buttons' }, button('Change it', '', () => openTheme(own, core.themeFile(own)), { id: 'editTheme' }), button('Save as a file', '', () => keepTheme(own)), button('Delete', 'risk', () => dropTheme(own)))),
     h('p', { class: 'p-lead' }, 'Tap a theme to try it. Nothing is live until you publish.'),
     h('div', { class: 'p-themes' }, s.themes.map(t => card(t.id, t, 'Yours')), Object.entries(core.THEMES).map(([key, t]) => card(key, t, t.when))),
-    own && h('section', { class: 'p-card' }, h('h3', null, own.name), h('div', { class: 'p-buttons' }, button('Change it', '', () => openTheme(own, core.themeFile(own)), { id: 'editTheme' }), button('Save as a file', '', () => keepTheme(own)), button('Delete', 'risk', () => dropTheme(own)))),
     h('section', { class: 'p-card' },
       h('span', { class: 'p-label', id: 'chips-colour' }, 'Colour of buttons and links'), h('div', { class: 'p-swatches', role: 'group', 'aria-labelledby': 'chips-colour' }, swatch('theme', 'Colour of the theme', ''), named.map(([label, value]) => swatch(label, label, value)), h('span', { class: 'p-swatch own' + (isOwn ? ' on' : ''), title: 'A colour of your own' }, colour)),
       h('p', { class: 'p-small' }, 'Text stays readable: a colour that is too light or too dark for its text is adjusted.'),
@@ -2740,7 +2789,7 @@ Answer with one CSS code block and nothing else, in this form:
 
 Below that, a few rules for more character are welcome: a soft pattern on the page, shadows, another button shape.
 These parts exist: body (the page), .top (bar with the shop name), .tabs (bar at the bottom of a phone), .hero-card (opening picture with words), .gift > a (a gift card), .gift-pic, .tag (label on a photo), .filter, .card (any box), .list, .btn, .btn.main, .btn.quiet, .sheet (a window), .foot (bottom of the page), h1, h2, h3.
-Rules: the page is read on phones, about 390 px wide. Keep text between 12 and 17 px and headings under 30 px. Text needs strong contrast. Use no @import, no links to other websites, no rules inside rules, no JavaScript. Do not hide or move anything. Draw patterns with gradients or a small SVG inside the CSS.`;
+Rules: in these extra rules take every colour from the variables above, such as var(--card), so that dark mode works too. The page is read on phones, about 390 px wide. Keep text between 12 and 17 px and headings under 30 px. Text needs strong contrast, and the words on the opening picture stay white. Use no @import, no links to other websites, no rules inside rules, no JavaScript. Do not hide, move or resize anything. Draw patterns with gradients or a small SVG inside the CSS.`;
 /* Google only answers when the letters exist in the weights asked for, so a few ways are tried */
 const sheetLoads = href => new Promise(done => { const l = h('link', { rel: 'stylesheet', href }), end = ok => { clearTimeout(stop); l.remove(); done(ok); }, stop = setTimeout(() => end(false), 6000); l.onload = () => end(true); l.onerror = () => end(false); document.head.append(l); });
 async function findLetters(t) {
@@ -2754,6 +2803,43 @@ async function findLetters(t) {
   if (lost.length && !web.length && !await sheetLoads(core.fontLink('Inter'))) return { web: t.web, lost: [], unsure: true };
   const without = v => String(v || '').split(', ').filter(f => !lost.includes(f)).join(', ');
   return { web, lost, sans: without(t.sans), heading: without(t.heading) };
+}
+/* The colours of a theme always stay readable, but nobody checked its own styling. So the shop tries the theme on, by day and
+   by night, as on a phone, and looks at itself: text that can hardly be read gets a colour that can, and styling that hides
+   parts of the shop is left out. */
+const LOOK_AT = ['.note span', '.top .logo', '.tabs>*:not([aria-current])', '.tabs>[aria-current]', '.btn.main', '.btn.quiet', '.btn.chat', '.gifts .head h2,.how h2,.reviews h2,.faq h2,.custom .head h2', '.gifts .head p,.points li,.custom .head p', '.filter button:not([aria-pressed="true"])', '.filter button[aria-pressed="true"]', '.search input,.find select', '.gift h3,.gift .price', '.gift s', '.gift .tag', '.steps h3', '.steps p', '.reviews blockquote', '.who', '.story-say h2', '.story-say p', '.faq summary', '.faq details p', '.tell .cell', '.tell input,.tell textarea', '.foot h2', '#footLinks a', '.inside a', '.foot .last,.foot .fine', '.sheet h2,.sheet .price-line,.sheet .lines', '.sheet .fine,.sheet .sum', '.sheet .cell.line', '.sheet .pick select', '.sheet .step', '.sheet .sizes span', '.sheet .close'];
+const MUST_SHOW = ['.gift a', '.gift h3', '.gift .price', '.tabs>a:not(.roomy)', '#myBox', '.hero-say h1', '.hero .btn', '.filter button', '.steps li', '.tell .cell', '#customActs .btn', '#footLinks a', '.sheet .btn', '.sheet .step', '.sheet .close'];
+const onPage = q => q.split(',').flatMap(x => [...document.querySelectorAll(`#shop ${x},#tryOn ${x}`)].slice(0, 8));
+/* How well a text stands out from what lies under it: colours, gradients, and see-through layers on top of each other */
+function reading(el) {
+  const s = getComputedStyle(el), lit = core.colourOf, clip = /text/.test(s.webkitBackgroundClip || s.backgroundClip || ''), veils = []; let ink = lit(s.webkitTextFillColor || '') || lit(s.color) || ['#000000', 1], inks = null, ground = null;
+  /* a gradient with see-through parts is a pattern, not a ground */
+  const stops = img => { for (const layer of core.parts(img, ',')) { const c = /gradient\(/.test(layer) ? (layer.match(/(?:rgba?|hsla?|oklch|oklab)\([^()]*\)/g) || []).map(lit).filter(Boolean) : []; if (c.length && c.every(x => x[1] > 0.9)) return c.map(x => x[0]); } return null; };
+  if (clip && ink[1] < 0.3) inks = stops(s.backgroundImage);
+  for (let e = el; e && !ground; e = e.parentElement) { if (e === el && clip) continue; const q = e === el ? s : getComputedStyle(e), c = lit(q.backgroundColor); ground = q.backgroundImage === 'none' ? null : stops(q.backgroundImage); if (!ground && c && c[1] > 0.97) ground = [c[0]]; else if (!ground && c && c[1] > 0.02) veils.push(c); }
+  ground = ground || ['#ffffff']; veils.reverse().forEach(v => { ground = ground.map(g => core.over(v, g)); });
+  return { ground, least: Math.min(...ground.flatMap(g => (inks || [core.over(ink, g)]).map(i => core.contrast(i, g)))) };
+}
+function tryOn(t, look) {
+  const sheet = $('look'), was = sheet.textContent, view = panel.phone, still = h('style', null, '*,*::before,*::after{transition:none!important;animation:none!important}'), x = 'Aa';
+  const room = h('div', { class: 'sheet-dialog look', id: 'tryOn', 'aria-hidden': 'true' }, h('div', { class: 'sheet' }, h('div', { class: 'sheet-top' }, h('span', { class: 'close' }, x)), h('div', { class: 'info' }, h('h2', null, x), h('p', { class: 'price-line' }, x), h('p', { class: 'lines' }, x), h('div', { class: 'list card' }, h('div', { class: 'sizes' }, h('label', null, h('span', null, x))), h('div', { class: 'cell line' }, x, h('span', { class: 'pick' }, h('select', { tabindex: -1 }, h('option', null, x)))), h('div', { class: 'cell line' }, x, h('span', { class: 'step' }, x))), h('p', { class: 'sum' }, x), h('div', { class: 'acts' }, h('span', { class: 'btn main' }, x), h('span', { class: 'btn chat' }, x), h('span', { class: 'btn quiet' }, x)), h('p', { class: 'fine' }, x)))); room.style.visibility = 'hidden';
+  const wear = (y, mode) => { sheet.textContent = core.themeCss({ themes: [y], look: { theme: y.id, colour: '', letters: '', corners: '', size: 'normal', ...look, mode } }); };
+  const shapes = () => MUST_SHOW.map(q => { const el = onPage(q)[0]; if (!el) return null; const r = el.getBoundingClientRect(), a = (el.closest('#tryOn') || $('shop')).getBoundingClientRect(); return [r.width, r.height, r.left - a.left, a.right - r.right, a.width]; });
+  const hard = () => LOOK_AT.map(q => { const all = onPage(q).filter(e => e.getClientRects().length).map(reading); if (!all.length || Math.min(...all.map(r => r.least)) >= 3) return null; const ground = [...new Set(all.flatMap(r => r.ground))], root = getComputedStyle(document.documentElement), best = ['--card-foreground', '--foreground', '--background'].map(k => core.colourOf(root.getPropertyValue(k))).filter(Boolean).map(c => c[0]).concat('#ffffff', '#1c1c1e').map(c => [c, Math.min(...ground.map(g => core.contrast(c, g)))]).reduce((a, b) => (a[1] >= 4.5 || a[1] >= b[1] ? a : b)); return `${q}{color:${best[0]}!important;-webkit-text-fill-color:${best[0]}!important}`; }).filter(Boolean);
+  document.head.append(still); document.body.append(room); panel.phone = true; fitView();
+  try {
+    const bare = { ...t, fix: '', dayOnly: false }, plain = { ...bare, style: '' }; if (!t.style) return { theme: plain, texts: 0 };
+    wear(plain, 'light'); const before = shapes(); wear(bare, 'light');
+    const gone = shapes().some((r, i) => { const b = before[i]; return b && b[0] > 8 && b[1] > 8 && (!r || r[0] < 8 || r[1] < 8 || (!/filter/.test(MUST_SHOW[i]) && (r[2] + r[0] < 8 || r[2] < -24 || r[3] < -24))); }); if (gone) return { theme: plain, texts: 0, left: true };
+    const day = hard(); let night = [], dayOnly = false; if (t.dark) { wear(bare, 'dark'); night = hard(); if (night.length > 3) { night = []; dayOnly = true; } }
+    const block = (list, when) => (list.length ? `@media (prefers-color-scheme:${when}){${list.join('')}}` : '');
+    return { theme: core.cleanTheme({ ...bare, dayOnly, fix: block(day, 'light') + block(night, 'dark') }), texts: day.length + night.length };
+  } finally { sheet.textContent = was; still.remove(); room.remove(); panel.phone = view; fitView(); }
+}
+/* Themes from an earlier version of this page, or from a file: the shop has not looked at them yet */
+function lookAgain() {
+  const s = shop.settings, old = s.themes.filter(t => t.fix === null); if (!old.length) return;
+  const done = old.map(t => tryOn(t, t.id === s.look.theme ? { colour: s.look.colour } : {}).theme); change('themes checked', d => { done.forEach(t => { d.settings.themes[d.settings.themes.findIndex(x => x.id === t.id)] = t; if (t.dayOnly && d.settings.look.theme === t.id) d.settings.look.mode = 'light'; }); }); undoSteps.pop(); panelChanged(panel.saved);
 }
 function themeForm() {
   const f = panel.fresh, box = h('textarea', { id: 'themeText', class: 'p-code', rows: 9, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Theme text', placeholder: ':root {\n  --background: #fff5f7;\n  --primary: #c2185b;\n}', value: f.values.text, ...typing(() => { f.values.text = box.value; holdTheme(); show(); }) });
@@ -2773,9 +2859,9 @@ function themeForm() {
     flushTyping(); const r = read(); if (!r) { box.focus(); toast('There is no theme in that text yet.'); return false; }
     if (use.disabled) return false; use.disabled = true; const t = { ...r.theme, id: f.id || 'own-' + Date.now().toString(36), name: core.text(name.value, 40) || r.theme.name };
     say('themeSay', 'One moment\u2026'); const l = await findLetters(t); if (panel.fresh !== f) return false;
-    t.web = l.web; if (!l.unsure) { t.sans = l.sans; t.heading = l.heading; }
-    panel.fresh = null; panel.mode = ''; holdTheme(); change(`theme ${t.name}`, d => { const list = d.settings.themes, at = list.findIndex(x => x.id === t.id); if (at < 0) list.unshift(t); else list[at] = t; d.settings.look = { ...d.settings.look, theme: t.id, ...(at < 0 ? { colour: '', letters: '', corners: '', mode: 'auto' } : {}) }; });
-    again(); $('panelBody').scrollTop = 0; toast(l.lost.length ? `${t.name} is on. The letters ${l.lost.join(' and ')} were not found, so the phone\u2019s letters are used.` : `${t.name} is on.`, wide.matches ? undefined : { label: 'See the shop', run: seeShop }); return true;
+    t.web = l.web; if (!l.unsure) { t.sans = l.sans; t.heading = l.heading; } const worn = tryOn(core.cleanTheme(t), {}), T = worn.theme;
+    panel.fresh = null; panel.mode = ''; holdTheme(); change(`theme ${t.name}`, d => { const list = d.settings.themes, at = list.findIndex(x => x.id === t.id); if (at < 0) list.unshift(T); else list[at] = T; d.settings.look = { ...d.settings.look, theme: T.id, ...(at < 0 ? { colour: '', letters: '', corners: '' } : {}), mode: T.dayOnly ? 'light' : at < 0 ? 'auto' : d.settings.look.mode }; });
+    again(); $('panelBody').scrollTop = 0; toast([`${t.name} is on.`, worn.left && 'Its own styling hid parts of the shop, so only its colours and letters are used.', T.dayOnly && 'Its dark version is hard to read, so the shop stays light.', l.lost.length && `The letters ${l.lost.join(' and ')} were not found, so the phone\u2019s letters are used.`].filter(Boolean).join(' '), wide.matches ? undefined : { label: 'See the shop', run: seeShop }); return true;
   };
   const file = h('input', { type: 'file', id: 'themeFile', class: 'offscreen', onchange: async () => { const x = file.files[0]; file.value = ''; if (!x) return; if (x.size > 2e6) return say('themeSay', 'That file is too big to be a theme.', true); f.values.text = await x.text(); f.name = ''; holdTheme(); again(); $('themeFound').scrollIntoView({ block: 'nearest' }); } });
   queueMicrotask(show);
@@ -2847,7 +2933,7 @@ async function restore(file) {
       /* an older version of the shop: its photo may still be on the site */
       try { const r = await fetch(n, { cache: 'no-store' }); if (!r.ok) throw new Error('gone'); if (!await photos.save(n, await r.blob())) unsafe = true; } catch (e) { lost++; }
     }
-    undoSteps.push({ label: 'bringing in a file', data: shop, at: Date.now() }); setShop(data); again(); toast('Done. Look at the page before you publish.', { label: 'Undo', run: undoNow });
+    undoSteps.push({ label: 'bringing in a file', data: shop, at: Date.now() }); setShop(data); lookAgain(); again(); toast('Done. Look at the page before you publish.', { label: 'Undo', run: undoNow });
     if (unsafe) say('backupSay', 'This browser cannot keep the photos after you close it. Publish before you close this tab.', true); else if (lost) say('backupSay', `${plural(lost, 'photo is', 'photos are')} missing in the file. Add ${lost === 1 ? 'it' : 'them'} again.`, true);
   } catch (e) { say('backupSay', 'That file could not be read. Choose a backup (.json) or an index.html of this shop.', true); }
 }
